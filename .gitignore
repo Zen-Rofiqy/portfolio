@@ -26,3 +26,7 @@ dist-ssr
 *.sln
 *.sw?
 .opencode
+
+# Arsip lokal (dokumen pribadi: CV lama, transkrip, sertifikat mentah).
+# Di luar build & tidak ikut repo. Lihat _arsip/README.md.
+_arsip/
