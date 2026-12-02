@@ -10,6 +10,7 @@
 //  diklik → membuka modal Details yang sama dengan Portfolio.
 //  Biarkan kosong untuk peran yang tak punya cerita/karya.
 // ============================================================
+import { useMemo } from "react";
 import { isTruthy, useSheetList } from "../../lib/sheet";
 
 const SHEET_NAME = "Kualifikasi";
@@ -32,8 +33,7 @@ export const fallbackQualifications = [
 ];
 
 // "Education"/"Pendidikan" -> education, selain itu -> experience
-const normalizeTab = (v) => {
-  const s = String(v).trim().toLowerCase();
+const normalizeTab = (v) => {  const s = String(v).trim().toLowerCase();
   return s.startsWith("edu") || s.startsWith("pend") ? "education" : "experience";
 };
 
@@ -49,6 +49,31 @@ const mapRow = (r) =>
       }
     : null;
 
+// Entri yang sudah ada di CV & LinkedIn tapi belum punya baris di tab
+// "Kualifikasi". Digabung ke hasil Sheet supaya keduanya tidak harus diubah
+// bersamaan. Begitu baris dengan judul + institusi yang sama ditambahkan di
+// Sheet, entri di sini otomatis diabaikan (tidak dobel).
+const extraQualifications = [
+  {
+    tab: "experience",
+    title: "Teaching Assistant, Data Visualization",
+    place: "IPB University",
+    period: "Feb 2025 - Jul 2025",
+    // Urutan di Sheet: 2 = Statify (Feb 2025 - sekarang), 3 = ASDP (Sep 2024).
+    order: 2.5,
+    folder: "teaching-assistant-ipb",
+  },
+];
+
+const keyOf = (q) => `${q.title}|${q.place}`.toLowerCase();
+
+const withExtras = (items) => {
+  const seen = new Set(items.map(keyOf));
+  return [...items, ...extraQualifications.filter((q) => !seen.has(keyOf(q)))]
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+};
+
 export function useQualifications() {
-  return useSheetList(SHEET_NAME, mapRow, fallbackQualifications);
+  const items = useSheetList(SHEET_NAME, mapRow, fallbackQualifications);
+  return useMemo(() => withExtras(items), [items]);
 }

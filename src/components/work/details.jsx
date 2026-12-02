@@ -150,6 +150,28 @@ export const projectDetails = {
     ],
   },
 
+  "teaching-assistant-ipb": {
+    org: {
+      name: "IPB University",
+      logo: "ipb-university.jpg",
+      link: "https://www.linkedin.com/school/ipbuniversityindonesia/",
+    },
+    subtitle: "Part-time · On-site",
+    meta: ["Feb 2025 - Jul 2025 · 6 mos", "Bogor, West Java, Indonesia"],
+    description: [
+      "Taught data visualization principles from Better Data Visualizations (Jonathan Schwabish) to 40 undergraduate students.",
+      "Guided student projects in R (ggplot2, esquisse) and Tableau, from infographic posters to interactive dashboards built on SUSENAS socio-economic data.",
+    ],
+    media: [
+      { title: "Teaching session", img: "teaching-session.jpg" },
+      { title: "Data Visualization class, parallel 1", img: "visdat-parallel-1.jpg" },
+      { title: "With the class coordinator (PJ)", img: "asprak-dan-pj.jpg" },
+      { title: "Thank you session with students", img: "photo-session.jpg" },
+      { title: "Tableau and ggplot2 stickers for the class", img: "gift-stickers.jpg" },
+    ],
+    skills: ["Data Visualization", "R", "ggplot2", "Tableau", "Teaching"],
+  },
+
   "works-kknt-ipb": {
     org: {
       name: "KKN-T IPB 2024 | Desa Sukawening",
