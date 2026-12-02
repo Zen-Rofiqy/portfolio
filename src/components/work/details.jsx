@@ -47,6 +47,23 @@
 import { useEffect, useState } from "react";
 import { fetchSheetRows } from "../../lib/sheet";
 
+// Nama file lama → nama baru.
+// Repo sudah di-rename ke kebab-case (commit b345ce9) supaya URL-nya bersih,
+// tapi sel di tab "DetailMedia" masih menyimpan nama lama. Selama itu belum
+// diubah, tombol media akan menunjuk file yang sudah tidak ada (404).
+// Alias ini menjaga link-nya tetap hidup. Hapus entri di sini begitu Sheet
+// sudah diperbarui — daftar selnya ada di README folder public/credentials/.
+const LEGACY_FILES = {
+  "Sertifikat Surveyor_IPM Bandung_Angga Fathan Rofiqy.pdf":
+    "sertifikat-surveyor-ipm-bandung.pdf",
+  "Buku Profil dan Potensi Desa Sukawening.pdf": "buku-profil-desa-sukawening.pdf",
+};
+
+const resolveFile = (file) => {
+  const name = String(file || "").trim();
+  return LEGACY_FILES[name] || file;
+};
+
 // Bangun path media: kalau berupa URL penuh dipakai apa adanya,
 // selain itu diambil dari folder proyek di public/portfolio/.
 export const mediaUrl = (folder, file) =>
@@ -54,7 +71,7 @@ export const mediaUrl = (folder, file) =>
     ? file
     : // encodeURI supaya nama file berspasi (mis. "Day 1 Survey.jpg",
       // PDF sertifikat) tetap aman saat dibuka di tab baru / <img>.
-      encodeURI(`${import.meta.env.BASE_URL}portfolio/${folder}/${file}`);
+      encodeURI(`${import.meta.env.BASE_URL}portfolio/${folder}/${resolveFile(file)}`);
 
 // Logo organisasi disimpan bersama di public/orgs/ (bisa dipakai
 // ulang lintas proyek, mis. IPB di beberapa proyek).

@@ -39,3 +39,18 @@ mengubah kode apa pun, karena URL-nya dipakai mentah di CV.
   (`DetailMedia`). Kalau sertifikatnya diperbarui, ganti **keduanya**.
 - Jangan taruh transkrip nilai, KTP, atau dokumen pribadi lain di sini. Folder `public/`
   bisa diakses siapa saja yang tahu URL-nya.
+
+## Sel Sheet yang masih menyimpan nama file lama
+
+Commit `b345ce9` mengganti nama dua PDF di `public/portfolio/` ke kebab-case. Isi repo sudah
+konsisten, tapi **tab `DetailMedia` di Google Sheet belum** — selama sel di bawah ini belum
+diubah, tombol media di modal portfolio akan menunjuk file yang tidak ada.
+
+| Folder | Judul | Kolom `Nilai` sekarang | Diganti jadi |
+|---|---|---|---|
+| `surveyor-ipm-bandung` | Certificate of Appreciation | `Sertifikat Surveyor_IPM Bandung_Angga Fathan Rofiqy.pdf` | `sertifikat-surveyor-ipm-bandung.pdf` |
+| `works-kknt-ipb` | (baris buku profil, kalau ditambahkan) | `Buku Profil dan Potensi Desa Sukawening.pdf` | `buku-profil-desa-sukawening.pdf` |
+
+Sementara belum diperbarui, `LEGACY_FILES` di `src/components/work/details.jsx` memetakan nama
+lama ke nama baru supaya link tetap hidup. **Setelah Sheet diubah**, hapus dua entri di sana
+supaya tidak ada dua sumber kebenaran.
