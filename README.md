@@ -207,7 +207,7 @@ Kunci yang tersedia: `home_subjudul`, `home_deskripsi`, `about_deskripsi`,
 |-------|-----|
 | Aktif | Checkbox. Centang **satu** baris = itu yang dipakai tombol "Download CV" (kalau lebih dari satu dicentang, yang paling atas dipakai) |
 | Nama | Label bebas untuk Anda sendiri, mis. `CV ATS - Data Analyst` (tidak dibaca situs) |
-| Link | Link **share/edit** Google Docs-nya (bukan link export) — situs otomatis ubah jadi link download PDF |
+| Link | Link **share/edit** Google Docs-nya (bukan link export), mis. `https://docs.google.com/document/d/<ID>/edit`. **Bukan judul dokumen** — menulis `CV - Angga Fathan Rofiqy` akan gagal (Google butuh ID di URL). Isi yang tak valid otomatis diabaikan dan tombol Download CV memakai CV bawaan situs |
 
 > Dokumen di Link wajib `Share` → **Anyone with the link: Viewer**, kalau tidak
 > pengunjung situs akan diarahkan ke halaman login Google alih-alih dapat PDF.

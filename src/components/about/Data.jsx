@@ -8,31 +8,64 @@
 //  - Nama  : label bebas untuk Anda sendiri (mis. "CV ATS - Data Analyst").
 //  - Link  : link share/edit Google Docs-nya (bukan link export).
 //            Kode otomatis ubah jadi link download PDF.
+//            WAJIB link/ID dokumen — menulis judul dokumen
+//            (mis. "CV - Angga Fathan Rofiqy") tidak bisa dipakai,
+//            karena Google butuh ID dokumen di URL.
 // ============================================================
 import { isTruthy, useSheetList } from "../../lib/sheet";
 
 const SHEET_NAME = "CV";
 
-// Dipakai kalau Sheet tak terjangkau / tab "CV" belum ada.
+// Dipakai kalau Sheet tak terjangkau / tab "CV" belum ada / isi Link tak valid.
 const FALLBACK_DOC_ID = "1E-Y7gq9F4ryDm4nMZ8aTC9hcna8jMwFqt3OsKqKUQgY";
+
+const exportUrl = (docId) =>
+  `https://docs.google.com/document/d/${docId}/export?format=pdf`;
 
 export const fallbackCV = [{ url: exportUrl(FALLBACK_DOC_ID), order: 1 }];
 
-// Ambil ID dari link Google Docs (docs.google.com/document/d/<ID>/edit...),
-// atau anggap seluruh isi sel sudah berupa ID kalau tak match.
-function extractDocId(link) {
-  const m = String(link).match(/\/d\/([a-zA-Z0-9_-]+)/);
-  return m ? m[1] : String(link).trim();
+// Ubah isi kolom Link jadi URL download PDF. Bentuk yang diterima:
+//   - link Google Docs     : .../document/d/<ID>/edit
+//   - Google Docs "publish": .../document/d/e/<ID>/pub
+//   - PDF di Google Drive  : drive.google.com/file/d/<ID>/view
+//   - ID dokumen mentah (mis. dari template sheet)
+// Selain itu → null, mis. sel yang tak sengaja diisi JUDUL dokumen
+// ("CV - Angga Fathan Rofiqy"). Dulu nilai itu dipakai apa adanya sehingga
+// tombol Download CV menuju /document/d/CV - Angga Fathan Rofiqy/export
+// dan Google membalas "the file you have requested does not exist".
+function toPdfUrl(link) {
+  const v = String(link || "").trim();
+  if (!v) return null;
+
+  const published = v.match(/\/document\/d\/e\/([A-Za-z0-9_-]+)/);
+  if (published) {
+    return `https://docs.google.com/document/d/e/${published[1]}/pub?output=pdf`;
+  }
+
+  const docs = v.match(/\/document\/d\/([A-Za-z0-9_-]{20,})/);
+  if (docs) return exportUrl(docs[1]);
+
+  const drive = v.match(/\/file\/d\/([A-Za-z0-9_-]{20,})/);
+  if (drive) return `https://drive.google.com/uc?export=download&id=${drive[1]}`;
+
+  if (/^[A-Za-z0-9_-]{20,}$/.test(v)) return exportUrl(v);
+
+  return null;
 }
 
-function exportUrl(docId) {
-  return `https://docs.google.com/document/d/${docId}/export?format=pdf`;
-}
-
-const mapRow = (r) =>
-  isTruthy(r.aktif) && r.link
-    ? { url: exportUrl(extractDocId(r.link)), order: 1 }
-    : null;
+const mapRow = (r) => {
+  if (!isTruthy(r.aktif)) return null;
+  const url = toPdfUrl(r.link);
+  if (!url) {
+    if (r.link) {
+      console.warn(
+        `CV: kolom Link baris "${r.nama || ""}" bukan link/ID Google Docs — diabaikan.`
+      );
+    }
+    return null;
+  }
+  return { url, order: 1 };
+};
 
 export function useCVUrl() {
   const list = useSheetList(SHEET_NAME, mapRow, fallbackCV);
