@@ -114,7 +114,7 @@ export const projectDetails = {
     media: [
       {
         title: "Certificate of Appreciation",
-        file: "Sertifikat Surveyor_IPM Bandung_Angga Fathan Rofiqy.pdf",
+        file: "sertifikat-surveyor-ipm-bandung.pdf",
         // Taruh screenshot halaman-1 sertifikat sebagai Sertifikat.jpg
         // di folder ini. Kalau belum ada, thumbnail otomatis jadi ikon PDF.
         thumb: "Sertifikat.jpg",
@@ -152,7 +152,7 @@ export const projectDetails = {
     media: [
       {
         title: "2024 Sukawening Village Profile and Potential Book",
-        file: "Buku Profil dan Potensi Desa Sukawening.pdf",
+        file: "buku-profil-desa-sukawening.pdf",
         thumb: "2024 Sukawening Village Profile and Potential Book.jpg",
       },
       { title: "Instagram Feeds 1", img: "Instagram Feeds 1.jpg" },
