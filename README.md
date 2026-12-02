@@ -155,7 +155,7 @@ Konfigurasi `SHEET_ID` ada di [src/lib/sheet.js](src/lib/sheet.js).
 | Kategori | `statistics` / `machine learning` / `design` (bebas tambah baru). Bisa **lebih dari satu** dipisah koma, mis. `statistics, dashboard` — karya lalu muncul di semua tab itu |
 | Folder | Nama folder di `public/portfolio/` (slug), mis. `surveyor-ipm-bandung` |
 | Urutan | Angka urutan tampil (kecil = duluan) |
-| Link | (Opsional) URL tujuan tombol "Details" |
+| Link | (Opsional) URL tujuan tombol "Details" kalau proyek belum punya baris di tab `Details` |
 
 **`Teks`** — format kunci–nilai
 
@@ -292,6 +292,11 @@ Kunci yang tersedia: `home_subjudul`, `home_deskripsi`, `about_deskripsi`,
 3. Tambah 1 baris **per media** di tab `DetailMedia` dengan `Folder` yang sama.
 4. (Opsional) untuk memunculkan "Details" di Experience, isi kolom `Folder` di tab
    `Kualifikasi` dengan slug yang sama.
+
+> Tombol "Details" di kartu Portfolio selalu punya tujuan: kalau proyeknya punya baris di
+> tab `Details`/`DetailMedia` → modal lengkap; kalau cuma isi kolom `Link` → buka tab baru;
+> kalau belum ada keduanya → modal minimal berisi cover (bisa dibuka besar). Tidak ada lagi
+> tautan mati yang membuat halaman melompat ke atas.
 
 > Slug `Folder` dipakai bersama Portfolio & Qualification — satu folder = satu sumber
 > konten, muncul di dua tempat tanpa digandakan.

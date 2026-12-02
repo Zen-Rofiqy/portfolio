@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { fallbackProjects, fetchProjects, splitCategories } from "./Data";
-import { useDetails } from "./details";
+import { useDetails, simpleDetail } from "./details";
 import WorkItems from "./WorkItems";
 import WorkDetail from "./WorkDetail";
 
@@ -53,9 +53,20 @@ const Works = () => {
   // Peta detail (dari Sheet, fallback ke kode) untuk modal "Details".
   const details = useDetails();
 
-  // Lampirkan konten detail (kalau ada) ke tiap proyek berdasarkan folder.
+  // Lampirkan konten detail ke tiap proyek berdasarkan folder.
+  // Proyek tanpa baris di tab "Details"/"DetailMedia" (dan tanpa kolom Link)
+  // tetap dapat detail minimal berisi cover, supaya tombol "Details" selalu
+  // membuka modal — tidak pernah jadi tautan mati yang melompat ke atas.
   const withDetail = useMemo(
-    () => normalized.map((p) => ({ ...p, detail: details[p.folder] || null })),
+    () =>
+      normalized.map((p) => {
+        const detail = details[p.folder] || null;
+        const hasLink = Boolean(p.link) && p.link !== "#";
+        return {
+          ...p,
+          detail: detail || (hasLink ? null : simpleDetail()),
+        };
+      }),
     [normalized, details]
   );
 

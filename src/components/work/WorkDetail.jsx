@@ -90,14 +90,17 @@ const WorkDetail = ({ project, detail, onClose }) => {
     return () => document.removeEventListener("keydown", onKey);
   }, [lightbox, onClose, closeLightbox, nextMedia, prevMedia]);
 
-  // Kunci scroll body selama modal terbuka.
+  // Kunci scroll body selama modal terbuka. Tanpa detail, modal tidak
+  // dirender (lihat `return null` di bawah) — jangan sampai body ikut
+  // terkunci sehingga halaman tidak bisa di-scroll.
   useEffect(() => {
+    if (!project || !detail) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prev;
     };
-  }, []);
+  }, [project, detail]);
 
   if (!project || !detail) return null;
 

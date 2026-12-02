@@ -242,6 +242,16 @@ export const projectDetails = {
 // Dipakai untuk data CADANGAN; untuk data hidup pakai useDetails().
 export const getDetail = (folder) => projectDetails[folder] || null;
 
+// Detail MINIMAL untuk proyek yang belum punya baris di tab "Details"/
+// "DetailMedia" (dan tidak punya Link di tab "Portfolio"). Isinya cuma
+// cover proyek — supaya tombol "Details" tetap ada dan membuka modal
+// (cover bisa dilihat besar lewat lightbox), bukan tautan mati `href="#"`.
+// Begitu tab "Details"/"DetailMedia" diisi untuk folder itu, entri asli
+// otomatis menggantikan versi minimal ini.
+export const simpleDetail = () => ({
+  media: [{ title: "Cover", img: "cover.jpg" }],
+});
+
 // ============================================================
 //  DETAIL via Google Sheet — tab "Details" + "DetailMedia"
 //  ------------------------------------------------------------
