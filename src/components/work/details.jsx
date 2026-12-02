@@ -66,12 +66,15 @@ const resolveFile = (file) => {
 
 // Bangun path media: kalau berupa URL penuh dipakai apa adanya,
 // selain itu diambil dari folder proyek di public/portfolio/.
-export const mediaUrl = (folder, file) =>
-  /^https?:\/\//i.test(file)
-    ? file
-    : // encodeURI supaya nama file berspasi (mis. "Day 1 Survey.jpg",
-      // PDF sertifikat) tetap aman saat dibuka di tab baru / <img>.
-      encodeURI(`${import.meta.env.BASE_URL}portfolio/${folder}/${resolveFile(file)}`);
+export const mediaUrl = (folder, file) => {
+  if (/^https?:\/\//i.test(file)) return file;
+  // Path absolut dari akar situs (mis. "/credentials/sertifikat.pdf")
+  // dipakai apa adanya, supaya media bisa menunjuk file di luar folder proyek.
+  if (/^\//.test(file)) return encodeURI(file);
+  // encodeURI supaya nama file berspasi (mis. "Day 1 Survey.jpg",
+  // PDF sertifikat) tetap aman saat dibuka di tab baru / <img>.
+  return encodeURI(`${import.meta.env.BASE_URL}portfolio/${folder}/${resolveFile(file)}`);
+};
 
 // Logo organisasi disimpan bersama di public/orgs/ (bisa dipakai
 // ulang lintas proyek, mis. IPB di beberapa proyek).
@@ -208,6 +211,31 @@ export const projectDetails = {
     ],
     skills: ["Project Management", "Graphic Design", "Statistical Consulting"],
   },
+
+  "tancap-app-bangkit-academy": {
+    org: {
+      name: "Bangkit Academy 2024 (Google, Tokopedia, Gojek, Traveloka)",
+      logo: "",
+      link: "https://grow.google/bangkit/",
+    },
+    subtitle: "Certified Independent Study · Machine Learning path",
+    meta: ["Feb - Jun 2024", "Online"],
+    description: [
+      "Graduated with distinction, top 10% of the Machine Learning path. Final score 93.42/100.",
+      "Selected for the 50 Best Showcase Team (Challenge 2: Project Management).",
+      "Completed five DeepLearning.AI specializations as part of the curriculum.",
+      "Capstone: Tancap, an app translating sign language into speech and text.",
+    ],
+    media: [
+      {
+        title: "Bangkit Academy certificate",
+        // File ada di public/credentials/, bukan di folder proyek ini.
+        file: "/credentials/bangkit-certificate-2024.pdf",
+        thumb: "cover.jpg",
+      },
+    ],
+    skills: ["Python", "TensorFlow", "Machine Learning", "Deep Learning"],
+  },
 };
 
 // Ambil detail satu proyek berdasarkan slug folder (atau null).
@@ -296,7 +324,9 @@ export function useDetails() {
         if (!alive) return;
         if (!dRows && !mRows) return; // Sheet kosong / tab belum ada → cadangan
         const map = buildDetails(dRows, mRows);
-        if (Object.keys(map).length) setDetails(map);
+        // Sheet menimpa per folder, bukan mengganti seluruh peta: entri yang
+        // belum punya baris di Sheet (mis. KKNT, Bangkit) tetap pakai cadangan.
+        if (Object.keys(map).length) setDetails({ ...projectDetails, ...map });
       })
       .catch((err) =>
         console.warn("Details: gagal ambil Google Sheet, pakai data cadangan.", err)
