@@ -17,7 +17,10 @@ import { isTruthy, useSheetList } from "../../lib/sheet";
 const SHEET_NAME = "CV";
 
 // Dipakai kalau Sheet tak terjangkau / tab "CV" belum ada / isi Link tak valid.
-const FALLBACK_DOC_ID = "1E-Y7gq9F4ryDm4nMZ8aTC9hcna8jMwFqt3OsKqKUQgY";
+// ID ini = dokumen "CV - Angga Fathan Rofiqy" (CV Umum, versi pendek).
+// JANGAN pakai "..._Long" di sini — dulu nilai fallback menunjuk dokumen Long,
+// jadi saat sel Sheet tak terbaca, tombol Download CV malah mengunduh versi Long.
+const FALLBACK_DOC_ID = "1IcWlTnbl7lCamzykIDEKuZs1lClApylNMVVuJqBlSBs";
 
 const exportUrl = (docId) =>
   `https://docs.google.com/document/d/${docId}/export?format=pdf`;

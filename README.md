@@ -212,6 +212,12 @@ Kunci yang tersedia: `home_subjudul`, `home_deskripsi`, `about_deskripsi`,
 > Dokumen di Link wajib `Share` → **Anyone with the link: Viewer**, kalau tidak
 > pengunjung situs akan diarahkan ke halaman login Google alih-alih dapat PDF.
 
+> **Jangan biarkan sel `Link` berubah jadi "chip" Drive.** Kalau URL yang ditempel
+> otomatis berubah jadi chip ikon Drive (tampil sebagai nama dokumen biru), situs hanya
+> menerima **nama dokumennya**, bukan URL — baris itu jadi tak terbaca. Ketik `'`
+> (apostrof) sebelum URL, atau paste dengan **Ctrl+Shift+V**, supaya sel tetap berisi teks
+> URL biasa. Cek dengan: klik sel → kalau isinya `https://docs.google.com/...`, berarti OK.
+
 **`Skills`**
 
 | Kolom | Isi |
