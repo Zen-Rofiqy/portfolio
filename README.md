@@ -345,6 +345,32 @@ filenya di kolom `Foto` tab `Testimoni`.
   sebagai entry baru di `icons.jsx` (key baru, mis. `matlab`), baru key itu dipakai
   di kolom `Icon` tab `Skills`.
 
+### Sinkron CV → Sheet (masih dibantu kode)
+
+Konten timeline & modal Details sudah disamakan dengan **CV terbaru** (Des 2026), tapi
+tab `Kualifikasi` / `Details` / `DetailMedia` di Google Sheet belum ikut diperbarui.
+Supaya situs tetap benar tanpa menunggu Sheet, dua shim sementara dipasang di kode:
+
+| Shim | File | Efek |
+|------|------|------|
+| `sheetFixes` | `src/components/qualification/Data.jsx` | Menimpa Judul/Periode yang masih versi lama & mengisi `Folder` yang kosong (SS Group, Statify, Secretary, PKM-RSH, PORSTAT, SPIRIT, IPB) |
+| `CODE_WINS` | `src/components/work/details.jsx` | Folder yang barisnya di Sheet masih lama (ASDP, Surveyor, Statify) memakai isi kode |
+
+Begitu Sheet disamakan, **hapus** entri di kedua daftar itu supaya kembali satu sumber
+kebenaran. Yang perlu diubah di Sheet:
+
+- tab `Kualifikasi` — pakai isi [sheet-template-kualifikasi.csv](sheet-templates/sheet-template-kualifikasi.csv)
+  sebagai acuan (judul, periode, dan kolom `Folder` untuk tiap baris).
+- tab `Details` — pakai isi [sheet-template-details.csv](sheet-templates/sheet-template-details.csv)
+  sebagai acuan (ASDP, Surveyor, Statify yang diperbarui + baris baru SS Group,
+  Secretary, IPB Education, PKM-RSH, PORSTAT, SPIRIT).
+- tab `Portfolio` — (opsional) tambah kartu untuk `data-analyst-ss-group` kalau mau
+  pekerjaan terbaru ikut muncul di grid Portfolio.
+
+> Dua slug baru (`data-analyst-ss-group`, `secretary-chess-unity`) belum punya folder
+> `public/portfolio/<slug>/`, jadi banner modal otomatis disembunyikan (bukan gambar rusak).
+> Tambahkan `cover.jpg` di folder itu kalau mau ada banner.
+
 ## 7. Referensi
 
 - Video setup awal: https://youtu.be/xvKe4vFNnVg

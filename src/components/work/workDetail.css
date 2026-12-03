@@ -80,6 +80,12 @@
   padding: 1.5rem;
 }
 
+/* Tanpa banner (cover belum ada): beri ruang untuk tombol close di kanan atas.
+   Selector digabung supaya tidak kalah oleh aturan `.wd__body` di media query. */
+.wd__body.wd__body--bare {
+  padding-top: 3.25rem;
+}
+
 /* ---- Header org (logo + nama) ---- */
 .wd__head {
   display: flex;

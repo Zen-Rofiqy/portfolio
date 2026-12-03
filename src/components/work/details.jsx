@@ -23,6 +23,10 @@
 //       (foto .jpg, dokumen .pdf, dll). Cover tetap cover.jpg.
 //    2. Isi baris di tab "Details" & "DetailMedia" (key = folder).
 //
+//  Sumber kebenaran konten = CV terbaru. Kalau CV berubah, samakan entri di
+//  sini sekaligus baris di tab "Details"/"DetailMedia". Selama Sheet belum
+//  disamakan, folder di `CODE_WINS` memakai isi kode (lihat catatan di sana).
+//
 //  Struktur satu entri (dan bentuk hasil dari Sheet):
 //    org      : (opsional) organisasi terkait — { name, logo, link }
 //               - name : nama org (mis. "IPB University")
@@ -91,13 +95,13 @@ export const projectDetails = {
       link: "https://www.linkedin.com/company/asdpindonesiaferry/",
     },
     subtitle: "Internship · On-site",
-    meta: ["Sep 2024 - Dec 2024 · 4 mos", "Jakarta, Indonesia"],
+    meta: ["Sep 2024 - Dec 2024 · 4 mos", "Central Jakarta, Indonesia"],
     description: [
-      "Data Analyst in the Business Support division.",
-      "Managed data requests (transaction, production, performance) using SQL, Python, and Excel for analysis.",
-      "Developed Market Share and Portwise Dashboards in Tableau to visualize company performance.",
+      "Data Analyst Intern in the Business Support division.",
+      "Handled transaction, production and performance data requests using SQL, Python and Excel.",
+      "Built Market Share and Portwise dashboards in Tableau to visualize company performance for internal stakeholders.",
       "Monitored operational dashboards and supported tariff simulation data entry.",
-      "Awarded Best Presentation among 18 interns.",
+      "Awarded Best Presentation among 18 interns for the internship final report.",
     ],
     media: [
       { title: "A few examples of my work", img: "A few examples of my work.jpg" },
@@ -125,11 +129,10 @@ export const projectDetails = {
       link: "https://www.linkedin.com/school/ipbuniversityindonesia/",
     },
     subtitle: "Part-time · On-site",
-    meta: ["Aug 2024 · 1 mo", "Bandung, West Java, Indonesia"],
+    meta: ["Aug 2025 · 1 mo", "Bandung Regency, West Java, Indonesia"],
     description: [
-      "Conducted socio-economic surveys with 25 respondents per enumerator across diverse economic groups.",
-      "Surveyed multiple villages/subdistricts over 5 days with a team of 31 IPB Statistics students.",
-      "Supported data collection for human development analysis.",
+      "Interviewed 25 respondents per enumerator across five villages in Pasirjambu and Baleendah, Bandung Regency, in five days.",
+      "Part of a 31-student IPB Statistics team supporting the regency's human development analysis.",
     ],
     media: [
       {
@@ -212,11 +215,11 @@ export const projectDetails = {
       link: "https://www.linkedin.com/company/statifyipb/",
     },
     subtitle: "Full-time · On-site",
-    meta: ["Feb 2025 - Present · 1 yr 6 mos", "Indonesia"],
+    meta: ["Feb 2025 - Feb 2026 · 1 yr", "Bogor, Indonesia"],
     description: [
-      "Designed cross-platform branding assets (Instagram, LinkedIn, presentations) using Figma, Illustrator, and Photoshop.",
-      "Independently built monthly Tableau performance dashboard post, from raw data preparation to final design and publication.",
-      "Provided statistical consulting for client projects on path analysis (SPSS) and panel data (EViews).",
+      "Built the company's monthly performance dashboard end to end in Tableau, from raw data preparation to published post, replacing ad-hoc manual reporting.",
+      "Provided statistical consulting for client projects: path analysis in SPSS and panel data modelling in EViews.",
+      "Designed cross-platform branding assets for Instagram, LinkedIn, and client presentations using Figma, Illustrator, and Photoshop.",
     ],
     // Contoh media tipe LINK (buka tab baru). Belum ada gambar
     // preview, jadi thumbnail otomatis jadi ikon link. Tambahkan
@@ -231,7 +234,7 @@ export const projectDetails = {
         link: "https://www.instagram.com/statify.id/",
       },
     ],
-    skills: ["Project Management", "Graphic Design", "Statistical Consulting"],
+    skills: ["Project Management", "Tableau", "SPSS", "EViews", "Graphic Design", "Statistical Consulting"],
   },
 
   "tancap-app-bangkit-academy": {
@@ -258,7 +261,117 @@ export const projectDetails = {
     ],
     skills: ["Python", "TensorFlow", "Machine Learning", "Deep Learning"],
   },
+
+  // --- Pengalaman yang belum punya kartu Portfolio (muncul di Qualification) ---
+  "data-analyst-ss-group": {
+    org: {
+      name: "Shella Saukia Group",
+      logo: "",
+      link: "",
+    },
+    subtitle: "Full-time · On-site",
+    meta: ["Feb 2026 - Present", "Jakarta, Indonesia"],
+    description: [
+      "Own the data stack for two fashion and beauty brands across six Shopee and TikTok Shop accounts: platform exports into an 11.9M-row, SKU-level Parquet warehouse (2021-2026), queried in SQL for daily and monthly finance reporting.",
+      "Built the group's net-income dashboard in Streamlit — six pages from revenue and margin to product P&L, refunds and province-level sales — replacing the Looker Studio prototype and now used by the owner, GM, finance, operations and CS.",
+      "Reconciles each period with a Python engine that allocates order-level revenue to SKU and auto-balances against platform settlement, replacing manual Excel matching; the monthly report now refreshes weekly.",
+      "Rebuilt stock reconciliation across 1,063 SKUs against physical counts and the live-selling record, matching 98.4% of rows.",
+      "Added a data-quality gate (date coverage, empty exports, column drift) after a Shopee export arrived half-empty without raising an error; every import into the warehouse now passes it first.",
+      "Turned 30+ ad-hoc requests from 10+ stakeholders into reusable datasets and self-serve views, and documented the pipeline for a second analyst.",
+    ],
+    skills: [
+      "Python",
+      "SQL",
+      "DuckDB",
+      "Parquet",
+      "Streamlit",
+      "Analytics Engineering",
+      "Data Modeling",
+      "Microsoft Excel",
+    ],
+  },
+
+  "secretary-chess-unity": {
+    org: {
+      name: "Chess Unity of Agriculture IPB",
+      logo: "",
+      link: "",
+    },
+    subtitle: "Student organization · Secretary-General",
+    meta: ["Feb 2023 - Feb 2024", "Bogor, Indonesia"],
+    description: ["Ran a 40+ participant welcome event and trained 20+ members."],
+    skills: ["Leadership", "Event Management", "Team Management"],
+  },
+
+  "ipb-university-education": {
+    org: {
+      name: "IPB University",
+      logo: "ipb-university.jpg",
+      link: "https://www.linkedin.com/school/ipbuniversityindonesia/",
+    },
+    subtitle: "Bachelor's degree · Statistics and Data Science",
+    meta: ["Aug 2021 - Jan 2026", "GPA 3.60/4.00", "Bogor, Indonesia"],
+    description: [
+      "Thesis: Spatiotemporal Prediction of Public Transport Passenger Volume Using Deep Learning — integrating isochrone features from the road network.",
+      "TabNet on Singapore bus and rail ridership (Mar-Sep 2025), with POI accessibility features built from 200-800 m road-network isochrones instead of circular buffers; R² above 0.98 for both modes.",
+    ],
+    skills: ["Python", "Deep Learning", "Spatial Statistics", "TabNet", "R"],
+  },
+
+  "works-pkm-rsh": {
+    org: {
+      name: "PKM-RSH IPB University · Big Data Agrotourism",
+      logo: "ipb-university.jpg",
+      link: "",
+    },
+    subtitle: "Ministry-funded research · Part-time",
+    meta: ["Feb 2023 - Feb 2024", "Bogor, Indonesia"],
+    description: [
+      "Ministry-funded study: analyzed 300+ survey respondents plus Google Maps and TripAdvisor reviews using sentiment analysis.",
+    ],
+    skills: ["Sentiment Analysis", "Python", "Survey Analysis", "Data Visualization"],
+  },
+
+  "porstat-2022-instagram-feeds": {
+    org: {
+      name: "PORSTAT IPB 2022",
+      logo: "",
+      link: "",
+    },
+    subtitle: "Staff · Documentation & Decoration Design",
+    meta: ["Nov 2022 - Feb 2023", "Bogor, Indonesia"],
+    description: [
+      "Documentation and decoration design staff for PORSTAT IPB 2022, the Statistics Student Association's annual program.",
+      "Designed Instagram feeds and event decoration for the series of events.",
+    ],
+    skills: ["Graphic Design", "Instagram Feed Design", "Event Documentation"],
+  },
+
+  "spirit-fmipa-2022-instagram-feeds": {
+    org: {
+      name: "SPIRIT FMIPA IPB",
+      logo: "",
+      link: "",
+    },
+    subtitle: "Staff · Branding & Decor Design",
+    meta: ["Mar 2022 - Sep 2022", "Bogor, Indonesia"],
+    description: [
+      "Branding and decoration design staff for SPIRIT FMIPA IPB 2022.",
+      "Designed Instagram feeds and event decoration for the series of events.",
+    ],
+    skills: ["Graphic Design", "Instagram Feed Design", "Branding"],
+  },
 };
+
+// Folder yang baris di tab "Details"/"DetailMedia" masih memakai versi CV lama.
+// Selama Sheet belum disamakan, isi di `projectDetails` di atas yang dipakai
+// (Sheet tidak menimpanya). Hapus folder dari daftar ini begitu Sheet sudah
+// diperbarui, supaya kembali hanya ada satu sumber kebenaran.
+const CODE_WINS = [
+  "data-analyst-asdp",
+  "surveyor-ipm-bandung",
+  "marketing-specialist-statify",
+];
 
 // Ambil detail satu proyek berdasarkan slug folder (atau null).
 // Dipakai untuk data CADANGAN; untuk data hidup pakai useDetails().
@@ -358,7 +471,12 @@ export function useDetails() {
         const map = buildDetails(dRows, mRows);
         // Sheet menimpa per folder, bukan mengganti seluruh peta: entri yang
         // belum punya baris di Sheet (mis. KKNT, Bangkit) tetap pakai cadangan.
-        if (Object.keys(map).length) setDetails({ ...projectDetails, ...map });
+        const merged = { ...projectDetails, ...map };
+        // Folder yang barisnya di Sheet masih versi CV lama → pakai kode.
+        CODE_WINS.forEach((folder) => {
+          if (projectDetails[folder]) merged[folder] = projectDetails[folder];
+        });
+        if (Object.keys(merged).length) setDetails(merged);
       })
       .catch((err) =>
         console.warn("Details: gagal ambil Google Sheet, pakai data cadangan.", err)

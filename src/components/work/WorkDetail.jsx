@@ -29,9 +29,17 @@ const MediaThumb = ({ src, alt, kind }) => {
 const WorkDetail = ({ project, detail, onClose }) => {
   // index media yang sedang dilihat besar (lightbox); null = tertutup.
   const [lightbox, setLightbox] = useState(null);
+  // Cover bisa belum ada untuk entri yang cuma muncul di Qualification
+  // (belum punya folder di public/portfolio/). Kalau gagal dimuat,
+  // banner disembunyikan — bukan kotak gambar rusak.
+  const [bannerBroken, setBannerBroken] = useState(false);
 
   const media = detail?.media || [];
   const folder = project?.folder;
+
+  useEffect(() => {
+    setBannerBroken(false);
+  }, [folder]);
 
   // Hanya gambar yang bisa dibuka besar (lightbox). PDF/link buka tab baru.
   const viewable = media.filter((m) => kindOf(m) === "image");
@@ -117,11 +125,17 @@ const WorkDetail = ({ project, detail, onClose }) => {
           <i className="uil uil-times"></i>
         </button>
 
-        <div className="wd__banner">
-          <img src={coverUrl(project.folder)} alt={project.title} />
-        </div>
+        {!bannerBroken && (
+          <div className="wd__banner">
+            <img
+              src={coverUrl(project.folder)}
+              alt={project.title}
+              onError={() => setBannerBroken(true)}
+            />
+          </div>
+        )}
 
-        <div className="wd__body">
+        <div className={bannerBroken ? "wd__body wd__body--bare" : "wd__body"}>
           <div className="wd__head">
             {detail.org?.logo &&
               (detail.org.link ? (

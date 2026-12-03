@@ -1,14 +1,16 @@
 Tampilkan,Tab,Judul,Institusi,Periode,Urutan,Folder
-TRUE,Education,Statistics & Data Science,IPB University,Aug 2021 - Aug 2025,1,
+TRUE,Education,Statistics & Data Science,IPB University,Aug 2021 - Jan 2026,1,ipb-university-education
 TRUE,Education,Natural Science,SMAN 1 Cibadak,Jan 2018 - Apr 2021,2,
 TRUE,Education,Middle School,SMPIT Al-Ummah,Aug 2015 - Aug 2018,3,
 TRUE,Education,Elementary School,SDN 2 Cibadak,Jan 2009 - Apr 2015,4,
-TRUE,Experience,Data Analyst,PT.ASDP Indonesia Ferry (Persero),Sep 2024 - Dec 2024,1,data-analyst-asdp
-TRUE,Experience,Surveyor IPM Bandung,IPB University,Aug 2024,2,surveyor-ipm-bandung
-TRUE,Experience,Media and Branding,KKN-T IPB 2024 | Sukawening Village,Jun 2024 - Aug 2024,3,works-kknt-ipb
-TRUE,Experience,Machine Learning Cohort,Bangkit Academy,Feb 2024 - Jul 2024,4,
-TRUE,Experience,Secretary,Chess Unity of Agriculture IPB,Feb 2023 - Feb 2024,5,
-TRUE,Experience,Graphic Designer and Data Analyst,Big Data Agrotourism PKM-RSH IPB University,Jan 2023 - Feb 2024,6,
-TRUE,Experience,Staff of Documentation Decoration Design division,PORSTAT IPB 2022,Nov 2022 - Feb 2023,7,
-TRUE,Experience,Media Branding Department,Gamma Sigma Beta IPB,Sep 2022 - Dec 2022,8,
-TRUE,Experience,Staff of Branding Decor Design Division,SPIRIT FMIPA IPB,Mar 2022 - Sep 2022,9,
+TRUE,Experience,Data Analyst (Analytics Engineering),Shella Saukia Group,Feb 2026 - Present,1,data-analyst-ss-group
+TRUE,Experience,Marketing Specialist & Data Consultant,Statify,Feb 2025 - Feb 2026,2,marketing-specialist-statify
+TRUE,Experience,Data Analyst Intern,PT.ASDP Indonesia Ferry (Persero),Sep 2024 - Dec 2024,3,data-analyst-asdp
+TRUE,Experience,"Surveyor, Human Development Analysis",IPB University,Aug 2025,4,surveyor-ipm-bandung
+TRUE,Experience,Media and Branding,KKN-T IPB 2024 | Sukawening Village,Jun 2024 - Aug 2024,5,works-kknt-ipb
+TRUE,Experience,Machine Learning Cohort,Bangkit Academy,Feb 2024 - Jun 2024,6,tancap-app-bangkit-academy
+TRUE,Experience,Secretary-General,Chess Unity of Agriculture IPB,Feb 2023 - Feb 2024,7,secretary-chess-unity
+TRUE,Experience,Data Analyst,Big Data Agrotourism PKM-RSH IPB University,Feb 2023 - Feb 2024,8,works-pkm-rsh
+TRUE,Experience,Staff of Documentation Decoration Design division,PORSTAT IPB 2022,Nov 2022 - Feb 2023,9,porstat-2022-instagram-feeds
+TRUE,Experience,Media Branding Department,Gamma Sigma Beta IPB,Sep 2022 - Dec 2022,10,
+TRUE,Experience,Staff of Branding Decor Design Division,SPIRIT FMIPA IPB,Mar 2022 - Sep 2022,11,spirit-fmipa-2022-instagram-feeds
