@@ -24,12 +24,12 @@ export const fallbackQualifications = [
   { tab: "education",  title: "Elementary School",         place: "SDN 2 Cibadak",   period: "Jan 2009 - Apr 2015", order: 4 },
   { tab: "experience", title: "Data Analyst (Analytics Engineering)", place: "Shella Saukia Group", period: "Feb 2026 - Present", order: 1, folder: "data-analyst-ss-group" },
   { tab: "experience", title: "Marketing Specialist & Data Consultant", place: "Statify", period: "Feb 2025 - Feb 2026", order: 2, folder: "marketing-specialist-statify" },
-  { tab: "experience", title: "Data Analyst Intern",       place: "PT.ASDP Indonesia Ferry (Persero)", period: "Sep 2024 - Dec 2024", order: 3, folder: "data-analyst-asdp" },
-  { tab: "experience", title: "Surveyor, Human Development Analysis", place: "IPB University",  period: "Aug 2025", order: 4, folder: "surveyor-ipm-bandung" },
+  { tab: "experience", title: "Data Analyst Intern",       place: "PT ASDP Indonesia Ferry (Persero)", period: "Sep 2024 - Dec 2024", order: 3, folder: "data-analyst-asdp" },
+  { tab: "experience", title: "Surveyor, Human Development Analysis", place: "IPB University",  period: "Aug 2024", order: 4, folder: "surveyor-ipm-bandung" },
   { tab: "experience", title: "Media and Branding",        place: "KKN-T IPB 2024 | Sukawening Village", period: "Jun 2024 - Aug 2024", order: 5, folder: "works-kknt-ipb" },
   { tab: "experience", title: "Machine Learning Cohort",   place: "Bangkit Academy", period: "Feb 2024 - Jun 2024", order: 6, folder: "tancap-app-bangkit-academy" },
   { tab: "experience", title: "Secretary-General",         place: "Chess Unity of Agriculture IPB", period: "Feb 2023 - Feb 2024", order: 7, folder: "secretary-chess-unity" },
-  { tab: "experience", title: "Data Analyst",              place: "Big Data Agrotourism PKM-RSH IPB University", period: "Feb 2023 - Feb 2024", order: 8, folder: "works-pkm-rsh" },
+  { tab: "experience", title: "Data Analyst & Graphic Designer", place: "Big Data Agrotourism PKM-RSH IPB University", period: "Feb 2023 - Feb 2024", order: 8, folder: "works-pkm-rsh" },
   { tab: "experience", title: "Staff of Documentation Decoration Design division", place: "PORSTAT IPB 2022", period: "Nov 2022 - Feb 2023", order: 9, folder: "porstat-2022-instagram-feeds" },
   { tab: "experience", title: "Media Branding Department", place: "Gamma Sigma Beta IPB", period: "Sep 2022 - Dec 2022", order: 10 },
   { tab: "experience", title: "Staff of Branding Decor Design Division", place: "SPIRIT FMIPA IPB", period: "Mar 2022 - Sep 2022", order: 11, folder: "spirit-fmipa-2022-instagram-feeds" },
@@ -70,7 +70,7 @@ const sheetFixes = [
   },
   {
     match: (q) => /^surveyor/i.test(q.title) && /^ipb university$/i.test(q.place),
-    fix: { title: "Surveyor, Human Development Analysis", period: "Aug 2025" },
+    fix: { title: "Surveyor, Human Development Analysis", period: "Aug 2024" },
   },
   {
     match: (q) => /bangkit/i.test(q.place),
@@ -82,7 +82,7 @@ const sheetFixes = [
   },
   {
     match: (q) => /pkm-rsh/i.test(q.place),
-    fix: { title: "Data Analyst", period: "Feb 2023 - Feb 2024", folder: "works-pkm-rsh" },
+    fix: { title: "Data Analyst & Graphic Designer", period: "Feb 2023 - Feb 2024", folder: "works-pkm-rsh" },
   },
   {
     match: (q) => /^porstat/i.test(q.place),
