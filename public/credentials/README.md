@@ -21,16 +21,22 @@ Tujuannya: URL bisa dibaca manusia dan tidak perlu di-encode jadi `%20`.
 | `bangkit-certificate-2024.pdf` | Bangkit Academy 2024, Machine Learning path, 93.42/100 | EDUCATION |
 | `surveyor-ipm-bandung.pdf` | Surveyor, Human Development Analysis Survey, IPB | WORK EXPERIENCE |
 | `asdp-internship-certificate.pdf` | Magang Data Analyst, PT ASDP Indonesia Ferry | WORK EXPERIENCE |
+| `chess-cua-secretary-general.pdf` | Sertifikat Sekretaris Umum 2, CUA IPB 2023 | LEADERSHIP |
+| `pkm-rsh-funding-2023.pdf` | Sertifikat pendanaan PKM-RSH, Kemendikbudristek, no. 7308/E2/DT.01.00/2023 | LEADERSHIP |
 
-## Belum ada
+## Catatan tentang dua sertifikat terakhir
 
-| File yang ditunggu | Keterangan |
-|---|---|
-| `chess-cua-secretary-general.pdf` | Sertifikat Sekretaris Umum 2, CUA IPB 2023 |
-| `pkm-rsh-funding-2023.pdf` | Surat pendanaan PKM-RSH, Kemendikbudristek, no. 7308/E2/DT.01.00/2023 |
+`pkm-rsh-funding-2023.pdf` adalah **sertifikat peraih pendanaan**, bukan surat keterangan
+peserta. Isinya mencantumkan lima nama anggota tim, termasuk Angga, dengan bidang PKMRSH
+dan judul "Aktualisasi Segmentasi Pasar Agrowisata di sekitar Taman Safari Bogor Berbasis
+Big Data". Ini yang mendukung klaim "funded by Ministry" di CV.
 
-Kalau dua file ini ditambahkan, cukup taruh di folder ini dengan nama di atas — tidak perlu
-mengubah kode apa pun, karena URL-nya dipakai mentah di CV.
+`chess-cua-secretary-general.pdf` adalah sertifikat **Sekretaris Umum 2** CUA IPB 2023,
+lengkap dengan QR verifikasi `design.ipb.ac.id`. Ukurannya 1,7 MB karena latar dan
+bingkainya gambar resolusi tinggi — wajar untuk sertifikat, tapi paling berat di folder ini.
+
+Menambah sertifikat baru: cukup taruh filenya di folder ini dengan nama kebab-case, tidak
+perlu mengubah kode, karena URL-nya dipakai mentah di CV.
 
 ## Catatan
 
