@@ -53,6 +53,30 @@ Detail lengkap ada di [README.md](README.md) — baca itu dulu untuk alur setup,
   Khusus gambar Portfolio: taruh di `public/portfolio/<slug>/` (cover wajib `cover.jpg`),
   tidak perlu `import` — dirujuk lewat kolom `Folder` di Sheet.
 
+## Sinkronisasi konten: CV -> Sheet -> kode
+
+CV Umum (Google Docs) adalah **master** isi CV dan portfolio. Saat ada fakta baru (tanggal,
+judul, sertifikat), urutannya:
+
+1. Ubah CV Umum dulu, export PDF, cek jumlah halaman + semua link.
+2. Samakan baris di Google Sheet: tab `Kualifikasi`, `Details`, `DetailMedia`, `CV`.
+3. Samakan data cadangan di kode (`fallbackQualifications`, `projectDetails`) — dipakai saat
+   Sheet tak terjangkau, jadi kalau tidak disamakan situs bisa menampilkan versi lama.
+
+Selama Sheet belum benar, ada tiga penambal di kode. Ketiganya **menang atas Sheet**, jadi
+mengubah Sheet saja tidak cukup selama penambalnya masih ada:
+
+- `sheetFixes` di `src/components/qualification/Data.jsx` — `match` mengenali baris Sheet lama,
+  `fix` menimpa field tertentu (judul, tanggal, folder). Hapus entri setelah Sheet diperbaiki.
+- `extraQualifications` di file yang sama — baris yang belum ada di Sheet (mis. Teaching
+  Assistant). Otomatis diabaikan begitu Sheet punya baris dengan judul + tempat yang sama.
+- `LEGACY_FILES` di `src/components/work/details.jsx` — menerjemahkan nama file lama di tab
+  `DetailMedia` ke nama kebab-case. Hapus setelah kolom itu dirapikan.
+
+Sertifikat yang ditautkan dari CV disimpan di `public/credentials/` (nama kebab-case, tanpa
+spasi; daftar isinya di `README.md` folder itu). Dokumen pribadi seperti transkrip dan CV lama
+ada di `_arsip/` yang di-gitignore — **jangan di-commit**, repo ini publik.
+
 ## Lingkungan
 
 - Windows 11, PowerShell. `winget` tersedia. Node.js dipasang via `setup.ps1`.
