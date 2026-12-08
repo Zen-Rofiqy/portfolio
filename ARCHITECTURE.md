@@ -117,6 +117,7 @@ src/
 ├── assets/             # gambar, ikon SVG
 ├── lib/
 │   ├── sheet.js        # SHEET_ID + fetch/parser CSV + hook useSheetList (dipakai semua section)
+│   ├── sheetLinks.js   # URL asli sel "chip" Sheet (baca <hyperlink> dari export XLSX) — dipakai tab CV
 │   ├── texts.js        # tab "Teks" (kunci–nilai) + teks cadangan
 │   ├── socials.jsx     # tab "Sosial" + renderer ikon (font vs gambar) — dipakai Home & Footer
 │   └── socials.css     # style ikon sosial berbasis gambar (mask, ikut warna)
@@ -145,5 +146,7 @@ src/
   `src/lib/sheet.js` (difilter `Tampilkan`/`Aktif`, diurutkan `Urutan` kalau ada); kalau
   gagal/ID kosong, jatuh ke data cadangan di kode supaya tak pernah blank. Tab `Details` +
   `DetailMedia` digabung per `Folder` (join, bukan section sendiri) untuk mengisi modal Details.
+  Khusus tab `CV`, kalau sel `Link` berupa chip Drive (CSV hanya berisi nama dokumennya),
+  `src/lib/sheetLinks.js` membaca URL aslinya dari `<hyperlink>` di export XLSX.
 
 > Diagram Mermaid tampil otomatis di GitHub & preview Markdown VSCode.

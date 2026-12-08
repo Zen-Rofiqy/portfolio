@@ -212,11 +212,13 @@ Kunci yang tersedia: `home_subjudul`, `home_deskripsi`, `about_deskripsi`,
 > Dokumen di Link wajib `Share` → **Anyone with the link: Viewer**, kalau tidak
 > pengunjung situs akan diarahkan ke halaman login Google alih-alih dapat PDF.
 
-> **Jangan biarkan sel `Link` berubah jadi "chip" Drive.** Kalau URL yang ditempel
-> otomatis berubah jadi chip ikon Drive (tampil sebagai nama dokumen biru), situs hanya
-> menerima **nama dokumennya**, bukan URL — baris itu jadi tak terbaca. Ketik `'`
-> (apostrof) sebelum URL, atau paste dengan **Ctrl+Shift+V**, supaya sel tetap berisi teks
-> URL biasa. Cek dengan: klik sel → kalau isinya `https://docs.google.com/...`, berarti OK.
+> **Chip Drive juga boleh, tapi URL teks lebih ringan.** Export CSV yang dipakai
+> situs hanya mengirim teks sel, jadi chip (nama dokumen biru) terbaca sebagai nama file.
+> Untuk itu situs sekarang bisa membaca URL aslinya dari export XLSX
+> ([sheetLinks.js](src/lib/sheetLinks.js)) — tapi itu berarti unduhan tambahan ±40 KB
+> setiap tombol Download CV perlu dipakai. Lebih cepat kalau selnya URL biasa: ketik `'`
+> (apostrof) sebelum URL, atau paste dengan **Ctrl+Shift+V**, supaya tidak berubah jadi chip.
+> Cek dengan: klik sel → kalau isinya `https://docs.google.com/...`, berarti sudah URL teks.
 
 **`Skills`**
 
